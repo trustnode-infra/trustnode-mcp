@@ -1,0 +1,43 @@
+{
+  "name": "trustnode-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for TrustNode EU API — pay-per-request European B2B invoice fraud audit, EU VIES VAT, IBAN check, GLEIF LEI, domain risk, and daily EU Financial Sanctions via x402 USDC on Base.",
+  "type": "module",
+  "bin": {
+    "trustnode-mcp": "./index.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "README.md"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "x402",
+    "eu-vat",
+    "vies",
+    "iban",
+    "invoice-fraud",
+    "eu-sanctions",
+    "kyb",
+    "gleif",
+    "lei",
+    "ai-agents",
+    "base",
+    "usdc"
+  ],
+  "author": "TrustNode <dev@trustnode.dev>",
+  "license": "MIT",
+  "homepage": "https://trustnode.dev",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "@x402/core": "^2.0.0",
+    "@x402/evm": "^2.0.0",
+    "@x402/fetch": "^2.0.0",
+    "viem": "^2.21.0",
+    "zod": "^3.24.0"
+  }
+}
