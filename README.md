@@ -1,32 +1,29 @@
-# trustnode-mcp
+# TrustNode MCP (`trustnode-mcp`)
 
-Official MCP (Model Context Protocol) server for **[TrustNode EU API](https://trustnode.dev)** — pay-per-request European KYB, B2B invoice fraud auditing, IBAN verification, GLEIF LEI ownership, domain risk, and daily EU Financial Sanctions screening for autonomous AI agents.
+Deterministic European B2B compliance, KYB, and pre-payment invoice fraud auditing for autonomous AI agents.
 
-Powered by **x402 v2** (gasless USDC micropayments on Base Mainnet `eip155:8453`). No API keys, no subscriptions, no accounts.
+Verify **EU VIES VAT** (reliable JSON replacement for the flaky EU VIES SOAP API), **ISO 13616 IBAN Mod-97**, **cross-border VAT vs. IBAN country mismatch detection** (SEPA invoice fraud), **GLEIF LEI (ISO 17442)** corporate parent hierarchy, **Peppol e-invoicing**, **RDAP/MX/SPF/DMARC domain anti-phishing**, and **daily DG FISMA EU Financial Sanctions**—paid per request via **x402 v2 (USDC on Base Mainnet)** with zero account signup and zero payload retention.
 
-## Available Tools
+* **Official MCP Registry:** `io.github.trustnode-infra/trustnode-mcp`
+* **OpenAPI 3.1 Spec:** https://trustnode.dev/openapi.json
+* **LLM Manifest:** https://trustnode.dev/llms.txt
+* **Coinbase x402 Bazaar:** [All 6 live endpoints](https://api.cdp.coinbase.com/platform/v2/x402/discovery/merchant?payTo=0x9c1d5c3ab01216345979a7926454697f70d9703b)
+* **Website:** https://trustnode.dev
 
-| Tool | Price (USDC) | Description |
-| :--- | :--- | :--- |
-| `audit_eu_invoice` | **$0.15** | Full pre-payment EU invoice fraud audit: IBAN Mod-97, IBAN vs VAT country match, EU VIES, Peppol, RDAP/DMARC, name match & EU sanctions. |
-| `eu_trust_score` | **$0.08** | Deterministic 0–100 EU B2B company trust score (`APPROVE` / `REVIEW` / `BLOCK`). |
-| `screen_eu_sanctions` | **$0.06** | Official EU DG FISMA Consolidated Financial Sanctions screening (updated daily). |
-| `lookup_gleif_lei` | **$0.04** | Official GLEIF LEI lookup with direct & ultimate parent corporate ownership. |
-| `check_domain_risk` | **$0.03** | Real-time RDAP age, MX provider, SPF & DMARC anti-phishing check. |
-| `verify_eu_vat` | **$0.005** | Instant EU VIES VAT number validation with official company name & address. |
+---
 
-## Quick Setup (Claude Desktop / Cursor / Windsurf)
+## Quick Start (Claude Desktop, Cursor, Windsurf, MCP Clients)
 
-Add this to your MCP configuration file using a dedicated Base Mainnet wallet funded with USDC:
+Add TrustNode to your MCP config with a dedicated Base Mainnet wallet funded with USDC for automatic x402 micropayments:
 
 ```json
 {
   "mcpServers": {
-    "trustnode-eu": {
+    "trustnode": {
       "command": "npx",
       "args": ["-y", "trustnode-mcp"],
       "env": {
-        "TRUSTNODE_PRIVATE_KEY": "0xYOUR_AGENT_BASE_WALLET_PRIVATE_KEY"
+        "TRUSTNODE_PRIVATE_KEY": "0xYOUR_BASE_MAINNET_USDC_WALLET_PRIVATE_KEY"
       }
     }
   }
