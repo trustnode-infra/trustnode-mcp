@@ -1,6 +1,7 @@
 {
   "name": "trustnode-mcp",
-  "version": "1.0.0",
+  "version": "1.0.1",
+  "mcpName": "io.github.trustnode-infra/trustnode-mcp",
   "description": "MCP server for TrustNode EU API — pay-per-request European B2B invoice fraud audit, EU VIES VAT, IBAN check, GLEIF LEI, domain risk, and daily EU Financial Sanctions via x402 USDC on Base.",
   "type": "module",
   "bin": {
@@ -29,6 +30,10 @@
   "author": "TrustNode <dev@trustnode.dev>",
   "license": "MIT",
   "homepage": "https://trustnode.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/trustnode-infra/trustnode-mcp.git"
+  },
   "engines": {
     "node": ">=18.0.0"
   },
