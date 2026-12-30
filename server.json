@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.trustnode-infra/trustnode-mcp",
+  "description": "EU B2B KYB, invoice fraud audit, VIES VAT, IBAN, LEI, domain risk & EU sanctions via x402 USDC.",
+  "repository": {
+    "url": "https://github.com/trustnode-infra/trustnode-mcp",
+    "source": "github",
+    "id": "1517157307"
+  },
+  "version": "1.0.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "trustnode-mcp",
+      "version": "1.0.1",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "description": "Dedicated Base Mainnet wallet private key funded with USDC for x402 micropayments",
+          "isRequired": true,
+          "format": "string",
+          "isSecret": true,
+          "name": "TRUSTNODE_PRIVATE_KEY"
+        }
+      ]
+    }
+  ]
+}
